@@ -32,9 +32,38 @@ def error(argv):
             return False
     return True
 
+
+def big_print():
+    count = 4
+    for i in range (0, 51):
+        if i == count:
+            print(str(i) + " -> " + str(0))
+            count += 5
+        else:
+            print(str(i) + " -> " + str(0) + "\t", end = '')
+
+def two_arg(comb, size):
+    print(str(comb) + "-combinations of a set of size " + str(size) + ":")
+
+def one_arg(nb):
+    big_print()
+    print("Binomial distribution: ")
+    print("Overload: " + str(0) + "%")
+    print("Computation time: " + str(0) + " ms")
+    print()
+    big_print()
+    print("Poisson distribution: ")
+    print("Overload: " + str(0) + "%")
+    print("Computation time: " + str(0) + " ms")
+
 def main(argv):
     if error(argv) == False:
         exit(84)
+    if len(argv) == 3:
+        two_arg(int(argv[2]), int(argv[1]))
+    else:
+        one_arg(int(argv[1]))
+
 
 if (__name__ == "__main__"):
     main(sys.argv)
