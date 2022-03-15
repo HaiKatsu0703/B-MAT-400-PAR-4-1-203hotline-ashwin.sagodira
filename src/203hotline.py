@@ -9,6 +9,19 @@
 import math
 import sys
 
+def permutation(nbr):
+    res = 1
+    for i in range(nbr, 0, -1):
+        res *= i
+    return res
+
+def combinations(nbr, k):
+    return permutation(nbr) // (permutation(k) * permutation(nbr - k))
+
+def b_experiment(nbr, k):
+    res = (combinations(nbr, k) * pow(1/6, k)) * pow(5/6, nbr - k)
+    return res
+
 def is_number(argv):
     numbers = "0123456789"
     count = 0;
@@ -37,17 +50,18 @@ def big_print():
     count = 4
     for i in range (0, 51):
         if i == count:
-            print(str(i) + " -> " + str(0))
+            print(str(i) + " -> " + str(round(combinations(i, 180) * pow((2/5), 4) * 3/5, 3)))
             count += 5
         else:
-            print(str(i) + " -> " + str(0) + "\t", end = '')
+            print(str(i) + " -> " + str(round(combinations(i, 180) * pow((2/5), 4) * 3/5, 3)) + "\t", end = '')
 
 def two_arg(comb, size):
     print(str(comb) + "-combinations of a set of size " + str(size) + ":")
+    print(str(combinations(comb, size)))
 
 def one_arg(nb):
-    big_print()
     print("Binomial distribution: ")
+    big_print()
     print("Overload: " + str(0) + "%")
     print("Computation time: " + str(0) + " ms")
     print()
@@ -59,8 +73,10 @@ def one_arg(nb):
 def main(argv):
     if error(argv) == False:
         exit(84)
+    #t = combinations(100, 18)
+    res = t * (pow((2/19), 180) * 3/19)
     if len(argv) == 3:
-        two_arg(int(argv[2]), int(argv[1]))
+        two_arg(int(argv[1]), int(argv[2]))
     else:
         one_arg(int(argv[1]))
 
