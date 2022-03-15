@@ -74,7 +74,7 @@ def main(argv):
     if error(argv) == False:
         exit(84)
     #t = combinations(100, 18)
-    res = t * (pow((2/19), 180) * 3/19)
+    #res = t * (pow((2/19), 180) * 3/19)
     if len(argv) == 3:
         two_arg(int(argv[1]), int(argv[2]))
     else:
