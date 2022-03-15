@@ -46,14 +46,27 @@ def error(argv):
     return True
 
 
-def big_print():
+def big_print_b():
     count = 4
-    for i in range (0, 51):
+    print("0 -> 0.000" + "\t", end = '')
+    for i in range (1, 51):
         if i == count:
-            print(str(i) + " -> " + str(round(combinations(i, 180) * pow((2/5), 4) * 3/5, 3)))
+            print(str(i) + " -> %.3f" % (combinations(i, 4) * pow(2/i, 4) * 3/i))
             count += 5
         else:
-            print(str(i) + " -> " + str(round(combinations(i, 180) * pow((2/5), 4) * 3/5, 3)) + "\t", end = '')
+            print(str(i) + " -> %.3f" % (combinations(i, 4) * pow(2/i, 4) * 3/i) + "\t", end = '')
+    print()
+
+def big_print_p():
+    count = 4
+    print("0 -> 0.000" + "\t", end = '')
+    for i in range (1, 51):
+        if i == count:
+            print(str(i) + " -> %.3f" % 0)
+            count += 5
+        else:
+            print(str(i) + " -> %.3f" % 0 + "\t", end = '')
+    print()
 
 def two_arg(comb, size):
     print(str(comb) + "-combinations of a set of size " + str(size) + ":")
@@ -61,11 +74,11 @@ def two_arg(comb, size):
 
 def one_arg(nb):
     print("Binomial distribution: ")
-    big_print()
+    big_print_b()
     print("Overload: " + str(0) + "%")
     print("Computation time: " + str(0) + " ms")
     print()
-    big_print()
+    big_print_p()
     print("Poisson distribution: ")
     print("Overload: " + str(0) + "%")
     print("Computation time: " + str(0) + " ms")
@@ -73,13 +86,16 @@ def one_arg(nb):
 def main(argv):
     if error(argv) == False:
         exit(84)
-    #t = combinations(100, 18)
-    #res = t * (pow((2/19), 180) * 3/19)
+    arg = int(argv[1])
+    draw = 17
+    balls = 4
+    t = combinations(draw, balls)
+    res = t * (pow(2/draw, balls) * 3/draw)
     if len(argv) == 3:
         two_arg(int(argv[1]), int(argv[2]))
     else:
         one_arg(int(argv[1]))
-
+    #print("%.3f" % res)
 
 if (__name__ == "__main__"):
     main(sys.argv)
