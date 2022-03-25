@@ -8,6 +8,7 @@
 
 import math
 import sys
+import time as tm
 
 def permutation(nbr):
     res = 1
@@ -15,12 +16,16 @@ def permutation(nbr):
         res *= i
     return res
 
+
 def combinations(nbr, k):
     return permutation(nbr) // (permutation(k) * permutation(nbr - k))
 
+
 def b_experiment(nbr, k):
-    res = (combinations(nbr, k) * pow(1/6, k)) * pow(5/6, nbr - k)
+    test = nbr / 28800.0
+    res = (combinations(3500, k) * test**k) * (1 - test)**(3500 - k)
     return res
+
 
 def is_number(argv):
     numbers = "0123456789"
@@ -35,6 +40,7 @@ def is_number(argv):
         count = 0
     return 0
 
+
 def error(argv):
     if (len(argv) != 3 and len(argv) != 2):
         print("Wrong number of arguments")
@@ -46,56 +52,68 @@ def error(argv):
     return True
 
 
-def big_print_b():
+def big_print_b(time):
     count = 4
-    print("0 -> 0.000" + "\t", end = '')
-    for i in range (1, 51):
-        if i == count:
-            print(str(i) + " -> %.3f" % (combinations(i, 4) * pow(2/i, 4) * 3/i))
-            count += 5
-        else:
-            print(str(i) + " -> %.3f" % (combinations(i, 4) * pow(2/i, 4) * 3/i) + "\t", end = '')
-    print()
+    overload = 0.0
+    start_time = tm.time()
 
-def big_print_p():
-    count = 4
-    print("0 -> 0.000" + "\t", end = '')
-    for i in range (1, 51):
+    for i in range (0, 51):
+        res = b_experiment(time, i)
         if i == count:
-            print(str(i) + " -> %.3f" % 0)
+            print(str(i) + " -> %.3f" % res)
             count += 5
         else:
-            print(str(i) + " -> %.3f" % 0 + "\t", end = '')
-    print()
+            print(str(i) + " -> %.3f" % res + "\t", end = '')
+        if i > 25:
+            overload += res
+    end_time = tm.time()
+
+    print("\nOverload: %.1f" % (overload * 100) + "%")
+    print("Computation time: %.2f" % ((end_time - start_time) * 1000) + " ms")
+
+
+def big_print_p(nbr):
+    count = 4
+    test = ((nbr / 3600.0) * 3500) / 8
+    overload = 0.0
+    start_time = tm.time()
+
+    for i in range (0, 51):
+        res = (math.exp(-test) * test**i) / permutation(i)
+        if i == count:
+            print(str(i) + " -> %.3f" % res)
+            count += 5
+        else:
+            print(str(i) + " -> %.3f" % res + "\t", end = '')
+        if i > 25:
+            overload += res
+    end_time = tm.time()
+
+    print("\nOverload: %.1f" % (overload * 100) + "%")
+    print("Computation time: %.2f" % ((end_time - start_time) * 1000) + " ms")
+
 
 def two_arg(comb, size):
-    print(str(comb) + "-combinations of a set of size " + str(size) + ":")
+    print(str(size) + "-combinations of a set of size " + str(comb) + ":")
     print(str(combinations(comb, size)))
+
 
 def one_arg(nb):
     print("Binomial distribution: ")
-    big_print_b()
-    print("Overload: " + str(0) + "%")
-    print("Computation time: " + str(0) + " ms")
+    big_print_b(nb)
     print()
-    big_print_p()
     print("Poisson distribution: ")
-    print("Overload: " + str(0) + "%")
-    print("Computation time: " + str(0) + " ms")
+    big_print_p(nb)
+
 
 def main(argv):
     if error(argv) == False:
         exit(84)
-    arg = int(argv[1])
-    draw = 17
-    balls = 4
-    t = combinations(draw, balls)
-    res = t * (pow(2/draw, balls) * 3/draw)
     if len(argv) == 3:
         two_arg(int(argv[1]), int(argv[2]))
     else:
         one_arg(int(argv[1]))
-    #print("%.3f" % res)
+
 
 if (__name__ == "__main__"):
     main(sys.argv)
