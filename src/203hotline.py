@@ -49,6 +49,12 @@ def error(argv):
         if is_number(argv[i]) == 84 or int(argv[i]) <= 0:
             print("Wrong arguments")
             return False
+    if len(argv) == 3:
+        if int(argv[1]) < 0 or int(argv[2]) < 0:
+            return False
+    if len(argv) == 2:
+        if int(argv[1]) < 0:
+            return False
     return True
 
 
@@ -62,14 +68,16 @@ def big_print_b(time):
         if i == count:
             print(str(i) + " -> %.3f" % res)
             count += 5
-        else:
+        elif i != 50:
             print(str(i) + " -> %.3f" % res + "\t", end = '')
+        if i == 50:
+            print(str(i) + " -> %.3f" % res)
         if i > 25:
             overload += res
     end_time = tm.time()
 
-    print("\nOverload: %.1f" % (overload * 100) + "%")
-    print("Computation time: %.2f" % ((end_time - start_time) * 1000) + " ms")
+    print("Overload: %.1f" % (overload * 100) + "%")
+    print("Computation time: %.2f" % ((end_time - start_time) * 1000) + " ms\n")
 
 
 def big_print_p(nbr):
@@ -83,13 +91,15 @@ def big_print_p(nbr):
         if i == count:
             print(str(i) + " -> %.3f" % res)
             count += 5
-        else:
+        elif i != 50:
             print(str(i) + " -> %.3f" % res + "\t", end = '')
+        if i == 50:
+            print(str(i) + " -> %.3f" % res)
         if i > 25:
             overload += res
     end_time = tm.time()
 
-    print("\nOverload: %.1f" % (overload * 100) + "%")
+    print("Overload: %.1f" % (overload * 100) + "%")
     print("Computation time: %.2f" % ((end_time - start_time) * 1000) + " ms")
 
 
@@ -99,10 +109,9 @@ def two_arg(comb, size):
 
 
 def one_arg(nb):
-    print("Binomial distribution: ")
+    print("Binomial distribution:")
     big_print_b(nb)
-    print()
-    print("Poisson distribution: ")
+    print("Poisson distribution:")
     big_print_p(nb)
 
 
